@@ -103,6 +103,40 @@ class ModelTests(BibliotecaBaseTestCase):
         )
         self.assertTrue(emprestimo.esta_atrasado)
 
+    def test_livro_ano_futuro_e_quantidade_zero_invalidos(self):
+        """Ano no futuro e zero exemplares são inválidos."""
+        livro = Livro(
+            titulo="Futuro", autor="Alguém",
+            ano_publicacao=date.today().year + 1,
+            quantidade_total=0,
+        )
+        with self.assertRaises(ValidationError):
+            livro.full_clean()
+
+    def test_sem_exemplar_disponivel_nao_empresta(self):
+        """Com todos os exemplares emprestados, bloqueia."""
+        self.livro.quantidade_total = 1
+        self.livro.save()
+        emprestimo = Emprestimo(
+            livro=self.livro, leitor=self.leitor,
+            data_emprestimo=date(2026, 12, 2),
+            data_devolucao_prevista=date(2026, 12, 16),
+        )
+        with self.assertRaises(ValidationError):
+            emprestimo.full_clean()
+
+    def test_livro_inativo_nao_empresta(self):
+        """Livro inativo não pode sair em novo empréstimo."""
+        self.livro.ativo = False
+        self.livro.save()
+        emprestimo = Emprestimo(
+            livro=self.livro, leitor=self.leitor,
+            data_emprestimo=date(2026, 12, 2),
+            data_devolucao_prevista=date(2026, 12, 16),
+        )
+        with self.assertRaises(ValidationError):
+            emprestimo.full_clean()
+
 
 class ViewTests(BibliotecaBaseTestCase):
     """Testes das views principais (listagem, CRUD, 404)."""

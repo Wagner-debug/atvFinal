@@ -1,0 +1,17 @@
+# Ambiente virtual e dependências locais
+venv/
+.venv/
+
+# Banco de dados local e variáveis de ambiente
+db.sqlite3
+.env
+
+# Arquivos gerados pelo Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Arquivos do sistema/editor
+.DS_Store
+.idea/
+.vscode/

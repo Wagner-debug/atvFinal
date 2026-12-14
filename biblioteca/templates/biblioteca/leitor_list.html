@@ -1,0 +1,32 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}Leitores — Biblioteca{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1>Leitores</h1>
+  <a class="btn btn-primary" href="{% url 'biblioteca:leitor_create' %}">Cadastrar leitor</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-12 col-md-9">
+    <input class="form-control" type="search" name="q" value="{{ busca }}"
+           placeholder="Buscar por nome, e-mail ou matrícula">
+  </div>
+  <div class="col-12 col-md-3"><button class="btn btn-outline-primary w-100">Buscar</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Nome</th><th>E-mail</th><th>Matrícula</th><th>Ações</th></tr></thead>
+  <tbody>
+  {% for leitor in leitores %}
+    <tr>
+      <td><a href="{% url 'biblioteca:leitor_detail' leitor.pk %}">{{ leitor.nome }}</a></td>
+      <td>{{ leitor.email }}</td><td>{{ leitor.matricula }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'biblioteca:leitor_update' leitor.pk %}">Editar</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'biblioteca:leitor_delete' leitor.pk %}">Excluir</a>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="4">Nenhum leitor encontrado.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}{{ leitor.nome }} — Biblioteca{% endblock %}
+{% block content %}
+<h1>{{ leitor.nome }}</h1>
+<p><strong>E-mail:</strong> {{ leitor.email }}<br>
+<strong>Telefone:</strong> {{ leitor.telefone|default:"-" }}<br>
+<strong>Matrícula:</strong> {{ leitor.matricula }}<br>
+<strong>Cadastro:</strong> {{ leitor.data_cadastro|date:"d/m/Y" }}</p>
+<a class="btn btn-secondary" href="{% url 'biblioteca:leitor_update' leitor.pk %}">Editar</a>
+<a class="btn btn-outline-danger" href="{% url 'biblioteca:leitor_delete' leitor.pk %}">Excluir</a>
+<a class="btn btn-link" href="{% url 'biblioteca:leitor_list' %}">Voltar</a>
+<h2 class="mt-4">Empréstimos deste leitor</h2>
+<ul class="list-group">
+{% for e in emprestimos %}
+  <li class="list-group-item">
+    <a href="{% url 'biblioteca:emprestimo_detail' e.pk %}">{{ e }}</a>
+    — {{ e.get_status_display }}
+  </li>
+{% empty %}<li class="list-group-item">Nenhum empréstimo ainda.</li>{% endfor %}
+</ul>
+{% endblock %}

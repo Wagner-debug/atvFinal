@@ -44,9 +44,11 @@ Decisões importantes para a defesa:
   o status só pode ser um dos valores definidos.
 - **`__str__` nos três models:** deixa os registros legíveis
   no Admin, nos formulários e nas telas.
-- **Validação no `clean()` do Emprestimo:** a devolução
-  prevista/real não pode ser antes do empréstimo, e marcar
-  como "Devolvido" exige a data de devolução real.
+- **Validação no `clean()` dos models:** a devolução
+  prevista/real não pode ser antes do empréstimo, marcar
+  como "Devolvido" exige a data de devolução real, livro
+  inativo ou sem exemplar disponível não pode ser
+  emprestado, e o ano de publicação não pode ser futuro.
 
 ## Estrutura do projeto (MVT)
 

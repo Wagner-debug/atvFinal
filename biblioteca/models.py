@@ -40,6 +40,31 @@ class Livro(models.Model):
         """Representação legível do livro."""
         return f"{self.titulo} - {self.autor}"
 
+    def clean(self):
+        """Valida ano e quantidade para não salvar livro incoerente."""
+        super().clean()
+        # ISBN vazio vira None: assim vários livros sem ISBN
+        # não brigam com a regra de ISBN único.
+        if self.isbn is not None:
+            self.isbn = self.isbn.strip() or None
+        erros = {}
+        if (
+            self.ano_publicacao
+            and self.ano_publicacao > timezone.localdate().year
+        ):
+            erros["ano_publicacao"] = (
+                "O ano de publicação não pode ser no futuro."
+            )
+        if self.quantidade_total is not None and (
+            self.quantidade_total < 1
+        ):
+            erros["quantidade_total"] = (
+                "A quantidade de exemplares precisa ser "
+                "pelo menos 1."
+            )
+        if erros:
+            raise ValidationError(erros)
+
 
 class Leitor(models.Model):
     """Uma pessoa cadastrada para pegar livros emprestados."""
@@ -133,5 +158,35 @@ class Emprestimo(models.Model):
                 "Informe a data de devolução real ao marcar "
                 "como devolvido."
             )
+        if (
+            self.data_devolucao_real
+            and self.status != self.Status.DEVOLVIDO
+        ):
+            erros["status"] = (
+                "Se a devolução real foi informada, o status "
+                "precisa ser Devolvido."
+            )
+        # Livro inativo ou sem exemplar livre não pode ser
+        # emprestado. Devolução de empréstimo antigo continua
+        # permitida, porque o status é Devolvido.
+        if self.livro_id and self.status != self.Status.DEVOLVIDO:
+            if not self.livro.ativo:
+                erros["livro"] = (
+                    "Este livro está inativo e não pode "
+                    "ser emprestado."
+                )
+            else:
+                em_aberto = Emprestimo.objects.filter(
+                    livro_id=self.livro_id,
+                ).exclude(
+                    status=self.Status.DEVOLVIDO,
+                )
+                if self.pk:
+                    em_aberto = em_aberto.exclude(pk=self.pk)
+                if em_aberto.count() >= self.livro.quantidade_total:
+                    erros["livro"] = (
+                        "Não há exemplar disponível deste livro: "
+                        "todos estão emprestados."
+                    )
         if erros:
             raise ValidationError(erros)

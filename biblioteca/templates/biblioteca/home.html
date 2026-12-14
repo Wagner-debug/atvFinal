@@ -1,0 +1,24 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}Início — Biblioteca{% endblock %}
+{% block content %}
+<h1 class="mb-3">Biblioteca / Empréstimos</h1>
+<p class="lead">Controle de livros, leitores e empréstimos.</p>
+<div class="row g-3">
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="display-6">{{ total_livros }}</div><div>Livros</div>
+    <a class="btn btn-primary btn-sm mt-2" href="{% url 'biblioteca:livro_list' %}">Ver livros</a>
+  </div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="display-6">{{ total_leitores }}</div><div>Leitores</div>
+    <a class="btn btn-primary btn-sm mt-2" href="{% url 'biblioteca:leitor_list' %}">Ver leitores</a>
+  </div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="display-6">{{ total_emprestimos }}</div><div>Empréstimos</div>
+    <a class="btn btn-primary btn-sm mt-2" href="{% url 'biblioteca:emprestimo_list' %}">Ver empréstimos</a>
+  </div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="display-6">{{ emprestimos_ativos }}</div><div>Em aberto</div>
+    <a class="btn btn-success btn-sm mt-2" href="{% url 'biblioteca:emprestimo_create' %}">Novo empréstimo</a>
+  </div></div></div>
+</div>
+{% endblock %}

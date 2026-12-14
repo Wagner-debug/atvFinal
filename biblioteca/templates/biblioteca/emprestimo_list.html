@@ -1,0 +1,46 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}Empréstimos — Biblioteca{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1>Empréstimos</h1>
+  <a class="btn btn-primary" href="{% url 'biblioteca:emprestimo_create' %}">Cadastrar empréstimo</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-12 col-md-6">
+    <input class="form-control" type="search" name="q" value="{{ busca }}"
+           placeholder="Buscar por livro ou leitor">
+  </div>
+  <div class="col-12 col-md-3">
+    <select class="form-select" name="status">
+      <option value="">Todos os status</option>
+      {% for valor, rotulo in status_opcoes %}
+        <option value="{{ valor }}" {% if status_selecionado == valor %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-md-3"><button class="btn btn-outline-primary w-100">Filtrar</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Livro</th><th>Leitor</th><th>Empréstimo</th><th>Devolução prevista</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody>
+  {% for e in emprestimos %}
+    <tr>
+      <td><a href="{% url 'biblioteca:emprestimo_detail' e.pk %}">{{ e.livro.titulo }}</a></td>
+      <td>{{ e.leitor.nome }}</td>
+      <td>{{ e.data_emprestimo|date:"d/m/Y" }}</td>
+      <td>{{ e.data_devolucao_prevista|date:"d/m/Y" }}</td>
+      <td>
+        {{ e.get_status_display }}
+        {% if e.esta_atrasado %}<span class="badge text-bg-danger">Atrasado</span>{% endif %}
+      </td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'biblioteca:emprestimo_update' e.pk %}">Editar</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'biblioteca:emprestimo_delete' e.pk %}">Excluir</a>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="6">Nenhum empréstimo encontrado.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

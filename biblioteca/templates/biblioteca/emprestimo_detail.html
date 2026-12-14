@@ -1,0 +1,18 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}Empréstimo — Biblioteca{% endblock %}
+{% block content %}
+<h1>Empréstimo</h1>
+<p><strong>Livro:</strong>
+  <a href="{% url 'biblioteca:livro_detail' emprestimo.livro.pk %}">{{ emprestimo.livro }}</a><br>
+<strong>Leitor:</strong>
+  <a href="{% url 'biblioteca:leitor_detail' emprestimo.leitor.pk %}">{{ emprestimo.leitor }}</a><br>
+<strong>Data do empréstimo:</strong> {{ emprestimo.data_emprestimo|date:"d/m/Y" }}<br>
+<strong>Devolução prevista:</strong> {{ emprestimo.data_devolucao_prevista|date:"d/m/Y" }}<br>
+<strong>Devolução real:</strong> {{ emprestimo.data_devolucao_real|date:"d/m/Y"|default:"-" }}<br>
+<strong>Status:</strong> {{ emprestimo.get_status_display }}
+{% if emprestimo.esta_atrasado %}<span class="badge text-bg-danger">Atrasado</span>{% endif %}<br>
+<strong>Observações:</strong> {{ emprestimo.observacoes|default:"-" }}</p>
+<a class="btn btn-secondary" href="{% url 'biblioteca:emprestimo_update' emprestimo.pk %}">Editar</a>
+<a class="btn btn-outline-danger" href="{% url 'biblioteca:emprestimo_delete' emprestimo.pk %}">Excluir</a>
+<a class="btn btn-link" href="{% url 'biblioteca:emprestimo_list' %}">Voltar</a>
+{% endblock %}

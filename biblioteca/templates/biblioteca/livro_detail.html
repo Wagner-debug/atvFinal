@@ -1,0 +1,22 @@
+{% extends "biblioteca/base.html" %}
+{% block title %}{{ livro.titulo }} — Biblioteca{% endblock %}
+{% block content %}
+<h1>{{ livro.titulo }}</h1>
+<p><strong>Autor:</strong> {{ livro.autor }}<br>
+<strong>ISBN:</strong> {{ livro.isbn|default:"-" }}<br>
+<strong>Ano:</strong> {{ livro.ano_publicacao|default:"-" }}<br>
+<strong>Exemplares:</strong> {{ livro.quantidade_total }}<br>
+<strong>Ativo:</strong> {{ livro.ativo|yesno:"Sim,Não" }}</p>
+<a class="btn btn-secondary" href="{% url 'biblioteca:livro_update' livro.pk %}">Editar</a>
+<a class="btn btn-outline-danger" href="{% url 'biblioteca:livro_delete' livro.pk %}">Excluir</a>
+<a class="btn btn-link" href="{% url 'biblioteca:livro_list' %}">Voltar</a>
+<h2 class="mt-4">Empréstimos deste livro</h2>
+<ul class="list-group">
+{% for e in emprestimos %}
+  <li class="list-group-item">
+    <a href="{% url 'biblioteca:emprestimo_detail' e.pk %}">{{ e }}</a>
+    — {{ e.get_status_display }}
+  </li>
+{% empty %}<li class="list-group-item">Nenhum empréstimo ainda.</li>{% endfor %}
+</ul>
+{% endblock %}

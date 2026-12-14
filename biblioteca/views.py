@@ -19,8 +19,9 @@ def home(request):
         "total_livros": Livro.objects.count(),
         "total_leitores": Leitor.objects.count(),
         "total_emprestimos": Emprestimo.objects.count(),
-        "emprestimos_ativos": Emprestimo.objects.filter(
-            status=Emprestimo.Status.EMPRESTADO,
+        # Em aberto = emprestado ou atrasado (não devolvido).
+        "emprestimos_ativos": Emprestimo.objects.exclude(
+            status=Emprestimo.Status.DEVOLVIDO,
         ).count(),
     }
     return render(request, "biblioteca/home.html", contexto)

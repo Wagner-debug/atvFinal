@@ -68,6 +68,7 @@ biblioteca-emprestimos-n3/
     ├── views.py             # CRUD + home
     ├── urls.py              # rotas nomeadas do app
     ├── admin.py
+    ├── management/commands/ # popular_biblioteca (dados de exemplo)
     ├── tests.py             # testes com django.test.TestCase
     ├── migrations/
     └── templates/biblioteca/
@@ -113,10 +114,16 @@ pip install -r requirements.txt
 # 3. Criar as tabelas no banco SQLite local
 python manage.py migrate
 
-# 4. (Opcional) Criar um usuário para o Django Admin
+# 4. Popular com dados de exemplo para demonstração
+#    (livros disponíveis, em uso, atrasado, devolvidos
+#    e um livro inativo/bloqueado; pode rodar de novo
+#    sem duplicar)
+python manage.py popular_biblioteca
+
+# 5. (Opcional) Criar um usuário para o Django Admin
 python manage.py createsuperuser
 
-# 5. Subir o servidor de desenvolvimento
+# 6. Subir o servidor de desenvolvimento
 python manage.py runserver
 ```
 
